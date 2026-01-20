@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Population Density — NW vs Centre vs Littoral (Cameroon)</title>
+<style>
+  :root{
+    --nw-color: #4f83ff;
+    --centre-color: #ffb14f;
+    --littoral-color: #4fffb1;
+    --size: 320px;
+  }
+
+  body{
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    display:flex;
+    gap:32px;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    margin:0;
+    background:#f7f9fc;
+    color:#111;
+  }
+
+  .card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(20,30,60,0.08);
+    display:flex;
+    gap:20px;
+    align-items:center;
+    flex-wrap:wrap;
+    max-width:900px;
+  }
+
+  /* The pie */
+  .pie {
+    width:var(--size);
+    height:var(--size);
+    border-radius:50%;
+    /* computed slices from density values:
+       Northwest: 69, Centre: 24, Littoral: 67  --> sum = 160
+       Percentages: NW 43.125%, Centre 15%, Littoral 41.875%
+       Degrees in circle: NW 155.25deg, Centre 54deg, Littoral 150.75deg
+       conic-gradient uses stop angles cumulatively */
+    background:
+      conic-gradient(
+        var(--nw-color) 0deg 155.25deg,
+        var(--centre-color) 155.25deg 209.25deg,
+        var(--littoral-color) 209.25deg 360deg
+      );
+    position:relative;
+    display:grid;
+    place-items:center;
+  }
+
+  /* inner circle to make donut-like and show center label */
+  .pie::after{
+    content:"";
+    width:54%;
+    height:54%;
+    background:linear-gradient(180deg,#fff,#fbfdff);
+    border-radius:50%;
+    box-shadow:inset 0 1px 0 rgba(0,0,0,0.03);
+  }
+
+  .center-label{
+    position:absolute;
+    text-align:center;
+    pointer-events:none;
+    z-index:2;
+  }
+  .center-label .big { font-size:20px; font-weight:700; }
+  .center-label .small { font-size:12px; color:#555; }
+
+  /* legend */
+  .legend{
+    min-width:240px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .legend-item{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .swatch{
+    width:18px;
+    height:18px;
+    border-radius:4px;
+    flex-shrink:0;
+  }
+  .meta{
+    display:flex;
+    flex-direction:column;
+    font-size:14px;
+  }
+  .meta .label{ font-weight:700; }
+  .meta .value{ font-size:13px; color:#555; }
+
+  /* responsive */
+  @media (max-width:760px){
+    body{ padding:18px; }
+    .card{ flex-direction:column; align-items:center; }
+  }
+
+  footer{ margin-top:12px; font-size:12px; color:#666; }
+</style>
+</head>
+<body>
+  <div class="card" role="img" aria-label="Pie chart comparing population density between Northwest, Centre and Littoral regions of Cameroon">
+    <div>
+      <div class="pie" aria-hidden="true">
+        <div class="center-label" aria-hidden="true">
+          <div class="big">Population Density</div>
+          <div class="small">NW • Centre • Littoral</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend" aria-hidden="false">
+      <div style="font-weight:800; margin-bottom:4px;">Density (people / km²)</div>
+
+      <div class="legend-item">
+        <div class="swatch" style="background:var(--nw-color)"></div>
+        <div class="meta">
+          <div class="label">Northwest</div>
+          <div class="value">69 people / km² — 43.1%</div>
+        </div>
+      </div>
+
+      <div class="legend-item">
+        <div class="swatch" style="background:var(--centre-color)"></div>
+        <div class="meta">
+          <div class="label">Centre</div>
+          <div class="value">24 people / km² — 15.0%</div>
+        </div>
+      </div>
+
+      <div class="legend-item">
+        <div class="swatch" style="background:var(--littoral-color)"></div>
+        <div class="meta">
+          <div class="label">Littoral</div>
+          <div class="value">67 people / km² — 41.9%</div>
+        </div>
+      </div>
+
+      <footer>
+        Data sources: regional statistics (public sources). See notes below.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Notes for maintainers: 
+       To change the densities: update the three numbers in the calculation comments above,
+       compute cumulative degrees for conic-gradient and replace the background property.
+       
+  -->
+</body>
+</html>
